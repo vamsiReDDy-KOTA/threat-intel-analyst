@@ -106,7 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Send Query to Backend
     async function sendQuery(messageText) {
-        // Render thinking indicator
+        // Immediately reset right telemetry panel for the new query
+        statConfidence.textContent = '--%';
+        statConfidence.style.color = 'var(--text-primary)';
+        statLatency.textContent = '...';
+        statTokens.textContent = '...';
+        traceStepsList.innerHTML = `
+            <div class="trace-step-item WARN">
+                <div class="step-stage">
+                    <span><i class="fa-solid fa-spinner fa-spin"></i> EVALUATING GUARDRAILS...</span>
+                </div>
+                <div class="step-details">Running direct prompt injection check & tool routing...</div>
+            </div>
+        `;
+
+        // Render thinking indicator in chat
         const thinkingId = 'thinking-' + Date.now();
         const thinkingBubble = document.createElement('div');
         thinkingBubble.className = 'chat-bubble agent-bubble';
@@ -118,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="time-stamp">Analyzing...</span>
             </div>
             <div class="bubble-content">
-                <i class="fa-solid fa-spinner fa-spin"></i> Parsing intent & querying threat intel tools...
+                <i class="fa-solid fa-spinner fa-spin"></i> Evaluating query safety & parsing intent...
             </div>
         `;
         chatMessages.appendChild(thinkingBubble);
@@ -179,7 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(div);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        if (resp.confidence && typeof resp.confidence.percentage === 'number') {
+        if (resp.intent === 'BLOCKED_INJECTION') {
+            activeEntityDisplay.textContent = 'ATTACK BLOCKED';
+            statConfidence.textContent = '0%';
+            statConfidence.style.color = '#ff3b30';
+        } else if (resp.confidence && typeof resp.confidence.percentage === 'number') {
             const pct = resp.confidence.percentage;
             statConfidence.textContent = `${pct}%`;
             if (pct >= 85) {
@@ -189,12 +207,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 statConfidence.style.color = '#ff3b30'; // Red
             }
-        }
-
-        if (resp.intent === 'BLOCKED_INJECTION') {
-            activeEntityDisplay.textContent = 'ATTACK BLOCKED';
-        } else if (resp.entity) {
-            activeEntityDisplay.textContent = resp.entity;
         }
 
         // Update Sources Tags
