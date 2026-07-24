@@ -43,12 +43,13 @@ class TraceLogger:
         self.trace.steps.append(step)
         self._step_counter += 1
 
-    def finalize(self, response_text: str = "", default_tokens: Optional[int] = None) -> AgentTrace:
+    def finalize(self, response_text: str = "", default_tokens: Optional[int] = None, tokens: Optional[int] = None) -> AgentTrace:
         self.trace.end_time = time.time()
         self.trace.latency_ms = round((self.trace.end_time - self.trace.start_time) * 1000, 2)
         
-        if default_tokens is not None:
-            self.trace.tokens_estimated = default_tokens
+        tok = tokens or default_tokens
+        if tok is not None:
+            self.trace.tokens_estimated = tok
         else:
             # Dynamic token calculation: approx 4 chars per token + step overhead
             total_chars = len(self.trace.user_query) + len(self.trace.resolved_query or "") + len(response_text)
