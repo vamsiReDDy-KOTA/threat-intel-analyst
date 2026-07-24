@@ -102,16 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
             
             evalModal.classList.remove('hidden');
             
-            evalDetails.innerHTML = data.results.map(r => `
+            evalDetails.innerHTML = data.results.map(r => {
+                const isBlocked = r.intent === 'BLOCKED_INJECTION' || r.category.includes('INJECTION');
+                const confText = isBlocked ? '<span style="color:#ff3b30; font-weight:700">BLOCKED (0%)</span>' : `<strong>${r.confidence_score}%</strong>`;
+                return `
                 <tr>
                     <td>${r.passed ? '<span class="eval-pass-tag"><i class="fa-solid fa-circle-check"></i> PASSED</span>' : '<span class="eval-fail-tag"><i class="fa-solid fa-circle-xmark"></i> FAILED</span>'}</td>
                     <td><span class="badge-tag">${escapeHtml(r.category)}</span></td>
                     <td><code>${escapeHtml(r.query)}</code></td>
                     <td><code>${escapeHtml(r.intent || 'N/A')}</code></td>
-                    <td><strong>${r.confidence_score}%</strong></td>
+                    <td>${confText}</td>
                     <td>${r.latency_ms} ms</td>
                 </tr>
-            `).join('');
+            `}).join('');
 
         } catch (e) {
             alert('Failed to run evaluation benchmark suite. Ensure backend server is running on port 8000.');
