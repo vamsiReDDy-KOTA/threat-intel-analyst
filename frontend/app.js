@@ -80,29 +80,48 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Run Evaluation Suite Button
-    btnEval.addEventListener('click', async () => {
+    const evalTestsPassed = document.getElementById('eval-tests-passed');
+    const closeEvalModal = document.getElementById('close-eval-modal');
+    const closeEvalBtn = document.getElementById('close-eval-btn');
+    const reRunEval = document.getElementById('re-run-eval');
+
+    // Close Modal Event Listeners
+    const hideModal = () => evalModal.classList.add('hidden');
+    if (closeEvalModal) closeEvalModal.addEventListener('click', hideModal);
+    if (closeEvalBtn) closeEvalBtn.addEventListener('click', hideModal);
+
+    // 5. Run Evaluation Suite Handler
+    const executeEvalSuite = async () => {
         btnEval.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Evaluating...';
         try {
             const res = await fetch(`${API_BASE}/eval/run`);
             const data = await res.json();
             
             evalScore.textContent = data.accuracy_score;
+            if (evalTestsPassed) evalTestsPassed.textContent = `${data.tests_passed}/${data.total_tests}`;
+            
             evalModal.classList.remove('hidden');
             
             evalDetails.innerHTML = data.results.map(r => `
-                <div class="eval-row" style="display:flex; justify-between; color: ${r.passed ? '#34c759' : '#ff3b30'};">
-                    <span>${r.passed ? '✓' : '✗'} [${r.category}]</span>
-                    <span>${r.latency_ms}ms</span>
-                </div>
+                <tr>
+                    <td>${r.passed ? '<span class="eval-pass-tag"><i class="fa-solid fa-circle-check"></i> PASSED</span>' : '<span class="eval-fail-tag"><i class="fa-solid fa-circle-xmark"></i> FAILED</span>'}</td>
+                    <td><span class="badge-tag">${escapeHtml(r.category)}</span></td>
+                    <td><code>${escapeHtml(r.query)}</code></td>
+                    <td><code>${escapeHtml(r.intent || 'N/A')}</code></td>
+                    <td><strong>${r.confidence_score}%</strong></td>
+                    <td>${r.latency_ms} ms</td>
+                </tr>
             `).join('');
 
         } catch (e) {
-            alert('Failed to run eval suite');
+            alert('Failed to run evaluation benchmark suite. Ensure backend server is running on port 8000.');
         } finally {
             btnEval.innerHTML = '<i class="fa-solid fa-microchip"></i> Run Eval Suite';
         }
-    });
+    };
+
+    btnEval.addEventListener('click', executeEvalSuite);
+    if (reRunEval) reRunEval.addEventListener('click', executeEvalSuite);
 
     // Send Query to Backend
     async function sendQuery(messageText) {

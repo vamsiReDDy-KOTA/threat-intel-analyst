@@ -544,12 +544,185 @@ body {
     gap: 0.4rem;
 }
 
-.source-tag {
+/* EVALUATION MODAL OVERLAY */
+.eval-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.25s ease;
+}
+
+.eval-modal-content {
+    width: 850px;
+    max-width: 92vw;
+    max-height: 88vh;
+    padding: 1.5rem;
+    gap: 1.2rem;
+    box-shadow: 0 0 40px rgba(0, 242, 254, 0.2);
+    border: 1px solid var(--accent-cyan);
+}
+
+.eval-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.8rem;
+}
+
+.eval-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.cyan-text { color: var(--accent-cyan); }
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover { color: var(--danger-red); }
+
+.eval-summary-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    padding: 1.2rem;
+    border-radius: 10px;
+}
+
+.score-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(52, 199, 89, 0.2), rgba(0, 242, 254, 0.2));
+    border: 2px solid var(--success-green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(52, 199, 89, 0.3);
+}
+
+.big-score {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--success-green);
+}
+
+.score-label {
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.summary-details h4 {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.summary-details p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+}
+
+.summary-pills {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.mini-pill {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
     padding: 3px 8px;
-    background: rgba(0, 242, 254, 0.1);
-    border: 1px solid rgba(0, 242, 254, 0.3);
-    color: var(--accent-cyan);
     border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+}
+
+.mini-pill.green {
+    background: rgba(52, 199, 89, 0.15);
+    border-color: var(--success-green);
+    color: var(--success-green);
+}
+
+.mini-pill.cyan {
+    background: rgba(0, 242, 254, 0.15);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.eval-table-container {
+    overflow-y: auto;
+    max-height: 320px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    text-align: left;
+}
+
+.eval-table th {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.6rem 0.8rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.eval-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.eval-pass-tag {
+    color: var(--success-green);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.eval-fail-tag {
+    color: var(--danger-red);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.eval-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.8rem;
 }
