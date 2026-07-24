@@ -212,6 +212,23 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(div);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
+        // 1. Update Confidence Stat Box
+        if (resp.intent === 'BLOCKED_INJECTION') {
+            statConfidence.textContent = '0%';
+            statConfidence.style.color = '#ff3b30';
+        } else if (resp.confidence && typeof resp.confidence.percentage === 'number') {
+            const pct = resp.confidence.percentage;
+            statConfidence.textContent = `${pct}%`;
+            if (pct >= 85) {
+                statConfidence.style.color = '#34c759'; // Green
+            } else if (pct >= 65) {
+                statConfidence.style.color = '#ff9500'; // Amber
+            } else {
+                statConfidence.style.color = '#ff3b30'; // Red
+            }
+        }
+
+        // 2. Update Active Entity Context Badge
         if (resp.intent === 'BLOCKED_INJECTION') {
             activeEntityDisplay.innerHTML = '<span class="context-tag red"><i class="fa-solid fa-ban"></i> ATTACK BLOCKED</span>';
         } else if (resp.entity) {
@@ -220,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             activeEntityDisplay.innerHTML = '<span class="context-tag">None</span>';
         }
 
-        // Update Sources Tags
+        // 3. Update Sources Tags
         if (resp.sources) {
             sourcesList.innerHTML = resp.sources.map(s => `<span class="source-tag">${escapeHtml(s)}</span>`).join('');
         }
