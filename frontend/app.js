@@ -180,7 +180,15 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         if (resp.confidence && resp.confidence.percentage !== undefined) {
-            statConfidence.textContent = `${resp.confidence.percentage}%`;
+            const pct = resp.confidence.percentage;
+            statConfidence.textContent = `${pct}%`;
+            if (pct >= 85) {
+                statConfidence.style.color = '#34c759'; // Green
+            } else if (pct >= 65) {
+                statConfidence.style.color = '#ff9500'; // Amber
+            } else {
+                statConfidence.style.color = '#ff3b30'; // Red
+            }
         }
 
         if (resp.entity) {
