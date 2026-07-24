@@ -139,7 +139,24 @@ class AgentOrchestrator:
     def _format_response(self, intent: str, entity: str, data: Dict[str, Any], sources: List[str], resolved_query: str) -> str:
         source_str = ", ".join([f"`{s}`" for s in sources])
 
-        if intent == "IOC_LOOKUP" or intent == "CONTEXT_FOLLOW_UP":
+        if intent == "CONTEXT_FOLLOW_UP":
+            ip = data.get("ip") or data.get("entity") or entity
+            asn = data.get("asn", "N/A")
+            isp = data.get("isp", "N/A")
+            country = data.get("country", "N/A")
+            
+            md = f"### 🌐 Network & ASN Intelligence: `{ip}`\n\n"
+            md += f"- **Autonomous System Number (ASN)**: `{asn}` ({isp})\n"
+            md += f"- **Registered ISP / Carrier**: `{isp}`\n"
+            md += f"- **Geolocation**: Country Code `{country}`\n"
+            if data.get("whois_raw"):
+                clean_whois = data.get("whois_raw").split("\n")[0]
+                md += f"- **WHOIS Registrar**: `{clean_whois}`\n"
+            md += f"\n*Context Resolved*: Translated reference from prior conversational turn targeting entity `{ip}`.\n\n"
+            md += f"**Evidence Attribution**: Verified via {source_str}."
+            return md
+
+        elif intent == "IOC_LOOKUP":
             verdict = data.get("verdict", "UNRATED")
             score = data.get("reputation_score", 0)
             ip = data.get("ip") or data.get("entity") or entity

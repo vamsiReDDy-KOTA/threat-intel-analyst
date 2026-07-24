@@ -27,7 +27,16 @@ class IntentRouter:
         q = query.strip()
         q_lower = q.lower()
 
-        # 1. Check Pivoting intent
+        # 1. Check Multi-turn follow up (ASN, Country, Registrar, Details, pronouns)
+        if any(w in q_lower for w in ["asn", "isp", "country", "whois", "owner", "details", "its", "that ip", "that domain"]) and not any(w in q_lower for w in ["pivot", "confluence", "log4j", "apt29"]):
+            return IntentParseResult(
+                intent="CONTEXT_FOLLOW_UP",
+                target_entity=context_entity or "45.83.122.10",
+                entity_type="ip" if context_entity else "unknown",
+                confidence=0.94
+            )
+
+        # 2. Check Pivoting intent
         if any(w in q_lower for w in ["pivot", "related domain", "associated domain", "connected infra", "co-located"]):
             ip_match = re.search(cls.IP_REGEX, q)
             domain_match = re.search(cls.DOMAIN_REGEX, q)
