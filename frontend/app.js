@@ -213,19 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         if (resp.intent === 'BLOCKED_INJECTION') {
-            activeEntityDisplay.textContent = 'ATTACK BLOCKED';
-            statConfidence.textContent = '0%';
-            statConfidence.style.color = '#ff3b30';
-        } else if (resp.confidence && typeof resp.confidence.percentage === 'number') {
-            const pct = resp.confidence.percentage;
-            statConfidence.textContent = `${pct}%`;
-            if (pct >= 85) {
-                statConfidence.style.color = '#34c759'; // Green
-            } else if (pct >= 65) {
-                statConfidence.style.color = '#ff9500'; // Amber
-            } else {
-                statConfidence.style.color = '#ff3b30'; // Red
-            }
+            activeEntityDisplay.innerHTML = '<span class="context-tag red"><i class="fa-solid fa-ban"></i> ATTACK BLOCKED</span>';
+        } else if (resp.entity) {
+            activeEntityDisplay.innerHTML = `<span class="context-tag green"><i class="fa-solid fa-link"></i> ${escapeHtml(resp.entity)}</span>`;
+        } else {
+            activeEntityDisplay.innerHTML = '<span class="context-tag">None</span>';
         }
 
         // Update Sources Tags

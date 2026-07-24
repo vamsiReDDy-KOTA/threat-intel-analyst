@@ -320,6 +320,24 @@ body {
     color: var(--accent-cyan);
 }
 
+.context-tag {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.context-tag.green {
+    color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.15);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+.context-tag.red {
+    color: var(--danger-red);
+    background: rgba(255, 59, 48, 0.15);
+    border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
 .active-context-tag {
     font-size: 0.75rem;
     font-family: var(--font-mono);
