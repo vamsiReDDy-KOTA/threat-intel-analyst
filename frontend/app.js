@@ -179,6 +179,10 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(div);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
+        if (resp.confidence && resp.confidence.percentage !== undefined) {
+            statConfidence.textContent = `${resp.confidence.percentage}%`;
+        }
+
         if (resp.entity) {
             activeEntityDisplay.textContent = resp.entity;
         }
@@ -190,7 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderTrace(trace) {
-        statConfidence.textContent = `${trace.steps[trace.steps.length - 1]?.metadata?.percentage || 95}%`;
         statLatency.textContent = `${trace.latency_ms} ms`;
         statTokens.textContent = `${trace.tokens_estimated}`;
 
