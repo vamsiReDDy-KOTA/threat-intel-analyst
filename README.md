@@ -22,6 +22,67 @@ AEGIS-AI is an enterprise-ready, chat-based **Threat Intelligence Agent** design
 
 ---
 
+## 🧩 Agent Engineering & Framework Architecture
+
+AEGIS-AI is built on a **Native Production-Grade ReAct (Reasoning + Acting) Agent Orchestrator** using **Python 3.9+ & FastAPI**. Instead of relying on bloated 3rd-party wrappers (like LangChain or CrewAI)—which introduce heavy dependency overhead and opaque black-box abstractions—we engineered a custom modular Agent Orchestrator following industry-standard Agentic design patterns:
+
+```
+                          ┌───────────────────────────┐
+                          │   Analyst Natural Query   │
+                          └─────────────┬─────────────┘
+                                        │
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │ Layer 1: Direct Guardrail   │  (Input Sanitizer)
+                         └──────────────┬──────────────┘
+                                        │
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │ Multi-Turn Context Memory   │  (Anaphora & Pronoun Resolver)
+                         └──────────────┬──────────────┘
+                                        │
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │    Hybrid Intent Router     │  (Dynamic Intent & Tool Selector)
+                         └──────────────┬──────────────┘
+                                        │
+                 ┌──────────────────────┼──────────────────────┐
+                 ▼                      ▼                      ▼
+        ┌────────────────┐     ┌────────────────┐     ┌────────────────┐
+        │ IOC Lookup     │     │ Actor & TTP    │     │ CVE Exposure   │
+        │ Tool           │     │ Tool           │     │ Tool           │
+        └───────┬────────┘     └───────┬────────┘     └───────┬────────┘
+                │                      │                      │
+                └──────────────────────┼──────────────────────┘
+                                       │
+                                       ▼
+                         ┌─────────────────────────────┐
+                         │ Layer 2: Indirect Guardrail │  (Payload Sanitizer)
+                         └──────────────┬──────────────┘
+                                       │
+                                       ▼
+                         ┌─────────────────────────────┐
+                         │  Confidence Assessor &      │  (Multi-factor Scoring & Telemetry)
+                         │     Observability Tracer    │
+                         └──────────────┬──────────────┘
+                                       │
+                                       ▼
+                         ┌─────────────────────────────┐
+                         │ Evidence-Grounded Response  │
+                         └─────────────────────────────┘
+```
+
+### Core Framework Modules
+
+1. **ReAct Agent Orchestrator** (`backend/app/agent/orchestrator.py`): Controls the execution pipeline (Security $\rightarrow$ Memory $\rightarrow$ Routing $\rightarrow$ Tool Call $\rightarrow$ Payload Sanitization $\rightarrow$ Confidence $\rightarrow$ Telemetry).
+2. **Hybrid Intent Router Engine** (`backend/app/agent/intent_router.py`): Dynamic tool router parsing natural language into 5 domain intents (`IOC_LOOKUP`, `ACTOR_TTP`, `EXPOSURE_REASONING`, `PIVOTING`, `CONTEXT_FOLLOW_UP`).
+3. **Multi-Turn Context & State Memory** (`backend/app/agent/memory.py`): Anaphora resolution engine maintaining an active entity stack across turns (*"Is 45.83.122.10 malicious?"* $\rightarrow$ *"and what is its ASN?"*).
+4. **Standard Tool Calling Protocol** (`backend/app/tools/base.py`): Pydantic `BaseTool` contract compatible with LangChain / OpenAI Functions schemas.
+5. **Dual-Layer Security Guardrails** (`backend/app/security/`): Direct prompt injection filter for chat inputs + Indirect prompt injection sanitizer for untrusted external API data.
+6. **Observability & Telemetry Engine** (`backend/app/observability/tracer.py`): Step-by-step trace logger recording execution stages, latency (ms), token spend, and confidence score rationale.
+
+---
+
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
