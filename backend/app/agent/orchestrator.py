@@ -134,7 +134,7 @@ class AgentOrchestrator:
             "indirect_threats_neutralized": len(detected_indirect_threats)
         }
 
-        return response_payload, tracer.finalize(tokens=320)
+        return response_payload, tracer.finalize(response_text=answer_md)
 
     def _format_response(self, intent: str, entity: str, data: Dict[str, Any], sources: List[str], resolved_query: str) -> str:
         source_str = ", ".join([f"`{s}`" for s in sources])
