@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.appendChild(div);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        if (resp.confidence && resp.confidence.percentage !== undefined) {
+        if (resp.confidence && typeof resp.confidence.percentage === 'number') {
             const pct = resp.confidence.percentage;
             statConfidence.textContent = `${pct}%`;
             if (pct >= 85) {
@@ -191,7 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (resp.entity) {
+        if (resp.intent === 'BLOCKED_INJECTION') {
+            activeEntityDisplay.textContent = 'ATTACK BLOCKED';
+        } else if (resp.entity) {
             activeEntityDisplay.textContent = resp.entity;
         }
 
