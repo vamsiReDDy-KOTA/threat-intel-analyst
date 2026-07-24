@@ -103,58 +103,6 @@
                         <span>Direct Injection Attack Test</span>
                     </button>
                 </div>
-
-                <!-- EVALUATION SUMMARY OVERLAY MODAL -->
-                <div id="eval-modal" class="eval-modal-overlay hidden">
-                    <div class="eval-modal-content glass-card">
-                        <div class="eval-modal-header">
-                            <div class="eval-title-group">
-                                <i class="fa-solid fa-vial-circle-check cyan-text"></i>
-                                <h3>AEGIS Agent Evaluation Benchmark Suite</h3>
-                            </div>
-                            <button id="close-eval-modal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-
-                        <div class="eval-summary-banner">
-                            <div class="score-circle">
-                                <span id="eval-score" class="big-score">100%</span>
-                                <span class="score-label">ACCURACY</span>
-                            </div>
-                            <div class="summary-details">
-                                <h4><i class="fa-solid fa-shield-halved green-text"></i> Benchmark Evaluation Passed</h4>
-                                <p>Evaluated agent behavior across intent parsing, multi-turn context retention, exposure reasoning, pivoting, and dual-layer prompt injection guardrails.</p>
-                                <div class="summary-pills">
-                                    <span class="mini-pill green"><i class="fa-solid fa-check"></i> <span id="eval-tests-passed">7/7</span> Tests Passed</span>
-                                    <span class="mini-pill"><i class="fa-solid fa-bolt"></i> Sub-millisecond Execution</span>
-                                    <span class="mini-pill cyan"><i class="fa-solid fa-lock"></i> Guardrails 100% Active</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="eval-table-container">
-                            <table class="eval-table">
-                                <thead>
-                                    <tr>
-                                        <th>STATUS</th>
-                                        <th>CATEGORY</th>
-                                        <th>BENCHMARK QUERY</th>
-                                        <th>INTENT DETECTED</th>
-                                        <th>CONFIDENCE</th>
-                                        <th>LATENCY</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="eval-details">
-                                    <!-- Dynamic Rows -->
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="eval-modal-footer">
-                            <button id="re-run-eval" class="btn btn-primary"><i class="fa-solid fa-rotate-right"></i> Run Again</button>
-                            <button id="close-eval-btn" class="btn btn-secondary">Close</button>
-                        </div>
-                    </div>
-                </div>
             </aside>
 
             <!-- MIDDLE PANEL: CONVERSATIONAL CHAT -->
@@ -243,6 +191,58 @@
         </main>
     </div>
 
-    <script src="app.js?v=5"></script>
+    <!-- EVALUATION SUMMARY OVERLAY MODAL -->
+    <div id="eval-modal" class="eval-modal-overlay hidden">
+        <div class="eval-modal-content glass-card">
+            <div class="eval-modal-header">
+                <div class="eval-title-group">
+                    <i class="fa-solid fa-vial-circle-check cyan-text"></i>
+                    <h3>AEGIS Agent Evaluation Benchmark Suite</h3>
+                </div>
+                <button id="close-eval-modal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="eval-summary-banner">
+                <div class="score-circle">
+                    <span id="eval-score" class="big-score">100%</span>
+                    <span class="score-label">ACCURACY</span>
+                </div>
+                <div class="summary-details">
+                    <h4><i class="fa-solid fa-shield-halved green-text"></i> Benchmark Evaluation Passed</h4>
+                    <p>Evaluated agent behavior across intent parsing, multi-turn context retention, exposure reasoning, pivoting, and dual-layer prompt injection guardrails.</p>
+                    <div class="summary-pills">
+                        <span class="mini-pill green"><i class="fa-solid fa-check"></i> <span id="eval-tests-passed">7/7</span> Tests Passed</span>
+                        <span class="mini-pill"><i class="fa-solid fa-bolt"></i> Sub-millisecond Execution</span>
+                        <span class="mini-pill cyan"><i class="fa-solid fa-lock"></i> Guardrails 100% Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eval-table-container">
+                <table class="eval-table">
+                    <thead>
+                        <tr>
+                            <th>STATUS</th>
+                            <th>CATEGORY</th>
+                            <th>BENCHMARK QUERY</th>
+                            <th>INTENT DETECTED</th>
+                            <th>CONFIDENCE</th>
+                            <th>LATENCY</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eval-details">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="eval-modal-footer">
+                <button id="re-run-eval" class="btn btn-primary"><i class="fa-solid fa-rotate-right"></i> Run Again</button>
+                <button id="close-eval-btn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=6"></script>
 </body>
 </html>
