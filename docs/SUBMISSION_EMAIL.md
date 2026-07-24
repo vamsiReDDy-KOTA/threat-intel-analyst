@@ -16,7 +16,7 @@ I have designed and engineered **AEGIS-AI**, an enterprise-ready Agentic AI appl
 
 - **GitHub Repository**: [https://github.com/vamsiReDDy-KOTA/threat-intel-analyst](https://github.com/vamsiReDDy-KOTA/threat-intel-analyst)
 - **1-Page Design Note**: Available in the repository at [`docs/DESIGN_NOTE.md`](https://github.com/vamsiReDDy-KOTA/threat-intel-analyst/blob/main/docs/DESIGN_NOTE.md)
-- **End-to-End Screen Recording Video Demo**: [INSERT YOUR VIDEO DEMO LINK HERE (e.g. Loom / Google Drive link)]
+- **End-to-End Screen Recording Video Demo**: [https://drive.google.com/file/d/17ZBH5X2J80ueH_21nXep7SExBfta7bax/view?usp=drive_link](https://drive.google.com/file/d/17ZBH5X2J80ueH_21nXep7SExBfta7bax/view?usp=drive_link)
 
 ---
 

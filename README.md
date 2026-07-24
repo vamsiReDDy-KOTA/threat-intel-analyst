@@ -132,9 +132,11 @@ curl http://localhost:8000/api/eval/run
 
 ---
 
-## 📹 Video Demo Script & Walkthrough
+## 📹 Video Demonstration (Required)
 
-Follow these steps when recording your end-to-end screen recording demonstration:
+🎬 **Watch the Live Application Video Demo**: [https://drive.google.com/file/d/17ZBH5X2J80ueH_21nXep7SExBfta7bax/view?usp=drive_link](https://drive.google.com/file/d/17ZBH5X2J80ueH_21nXep7SExBfta7bax/view?usp=drive_link)
+
+Follow these steps when reviewing or recording screen demonstrations:
 
 1. **Start System**: Launch backend (`uvicorn backend.app.main:app --port 8000`) and open Web Dashboard (`frontend/index.html`). Show the **Dual-Layer Guardrails Active** badge and **API Status: ONLINE**.
 2. **Demo Query 1 (IOC Lookup)**: Click preset `"Is 45.83.122.10 malicious?"`. Point out the VirusTotal reputation score, AbuseIPDB confidence, and source citations. Point to the **Observability Panel** on the right streaming step-by-step traces.
